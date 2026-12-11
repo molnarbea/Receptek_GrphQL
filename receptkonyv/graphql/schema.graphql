@@ -1,0 +1,33 @@
+type Kategoria {
+    id: ID!
+    nev: String!
+    receptek: [Recept!]! @hasMany
+}
+
+type Recept {
+    id: ID!
+    nev: String!
+    kat_id: ID!
+    kep_eleresi_ut: String!
+    leiras: String!
+    datum: String!
+    kategoria: Kategoria! @belongsTo
+}
+
+type Query {
+    receptek: [Recept!]! @all
+    receptekKategoriaSzerint(kat_id: ID! @eq): [Recept!]! @all
+    kategoriak: [Kategoria!]! @all
+}
+
+type Mutation {
+    createRecept(
+        nev: String! @rules(apply: ["required"])
+        kat_id: ID! @rules(apply: ["required", "exists:kategoriak,id"])
+        kep_eleresi_ut: String!
+        leiras: String!
+        datum: String
+    ): Recept @create
+
+    deleteRecept(id: ID! @eq): Recept @delete
+}

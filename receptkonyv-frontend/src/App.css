@@ -1,0 +1,98 @@
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.kategoria-select {
+  display: block;
+  margin: 1rem 0;
+  font-weight: bold;
+}
+
+.kategoria-select select {
+  padding: 0.4rem;
+  font-size: 1rem;
+}
+
+.recept-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.recept-tabla th,
+.recept-tabla td {
+  border: 1px solid #ccc;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.recept-tabla thead {
+  background: #2c3e50;
+  color: white;
+}
+
+.recept-tabla tbody tr:hover {
+  background: #f0f8ff;
+}
+
+.recept-tabla tbody tr.kivalasztott {
+  background: #d0ebff;
+  font-weight: bold;
+}
+
+.recept-reszletek {
+  border: 2px solid #2c3e50;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fafafa;
+}
+
+.recept-reszletek h2 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.recept-reszletek img {
+  display: block;
+  width: 100%;
+  max-width: 500px;        
+  height: 300px;           
+  object-fit: cover;       
+  object-position: center; 
+  border-radius: 8px;
+  margin: 1rem auto;       
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: #f0f0f0; 
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 100%;
+    padding: 0.5rem;
+  }
+
+  .recept-tabla th,
+  .recept-tabla td {
+    font-size: 0.85rem;
+    padding: 0.35rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .recept-reszletek img {
+    height: 200px;
+    max-width: 100%;
+  }
+}
